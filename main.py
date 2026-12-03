@@ -1,9 +1,8 @@
-import re,json,glob,os
-n,m,H,s=json.load(open(p:=glob.glob('/input/*.in')[0],'rb')).values()
+import re,json,glob
+n,m,H,s=json.load(open(p:=glob.glob('/input/*')[0],'rb')).values()
 W=lambda s:re.findall(r'[^\W_]+',s)
 N=lambda s:[w for w in W(s)if w[0].isupper()>(w=='I')]
 L=lambda s:{w.lower()for w in W(s)if w[2:]}
-r=' '.join([n,'happyglad sadhug tiredrest anxiouscalm angryvent excitedhype lonelyalone boredgame'.split(m)[1].split()[0],*sorted({x for h in H if h>'d'and L(h[6:])&L(s)for x in N(h)})])
-if[W(r.lower())]==[W(h.lower())[1:]for h in H if h<'d'][-1:]:r+=' now'
-os.makedirs('/output',511,1)
-open('/output'+p[6:-2]+'out','w').write(json.dumps(dict(reply=r,remember=N(s))))
+r=' '.join([n,'anxioussafe sadhug tiredrest boredquest angrysteam happyyay lonelyfriend excitedhype'.split(m)[1]]+sorted({x for h in H if h>'d'and L(s)&L(h[6:])for x in N(h)}))
+r+=' ok'*(W(r.lower())in[W(h.lower())[1:]for h in H if h<'d'][-1:])
+open('/output'+p[6:-2]+'out','w').write(json.dumps({'reply':r,'remember':N(s)}))
