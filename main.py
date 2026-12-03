@@ -1,3 +1,3 @@
 import re,json,glob
-n,m,h,s=json.load(open((p:=glob.glob('/input/*')[0]),'rb')).values()
-w=lambda s:re.findall(r"[^\W_]+",s);N=lambda s:[w for w in w(s)if w[0].isupper()>(w=='I')];L=lambda s:{w.lower()for w in w(s)if w[2:]};open('/output'+p[6:-2]+'out','w').write(json.dumps({'remember':N(s),'reply':' '.join([n,'tiredrest happyyay lonelyalone anxioussafe excitedeager angryvent sadsorry boredquest happyyay'.split(m)[1]]+sorted({w for h in h if h>'s'and L(h[6:])&L(s)for w in N(h)}))}))
+n,m,h,s =json.load(open((p:=glob.glob('/input/*')[0]),'rb')).values()
+W=lambda s:re.findall(r"[^\W_]+",s);N=lambda s:[w for w in W(s)if w[0].isupper()>(w=='I')];L=lambda s:{w.lower()for w in W(s)if w[2:]};open('/output'+p[6:-2]+'out','w').write(json.dumps({'remember':N(s),'reply':' '.join([n,'tiredrest happyyay lonelyalone anxioussafe excitedeager angryvent sadsorry boredquest happyyay'.split(m)[1]]+sorted({w for x in h if x>'s'and L(x[6:])&L(s)for w in N(x)}))}))
